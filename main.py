@@ -11,6 +11,10 @@ app = FastAPI()
 class TicketRequest(BaseModel):
     ticket_text: str
 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Ticket Classifier API"}
+
 @app.post("/classify")
 async def classify_ticket(request: TicketRequest):
     prompt = f"""
